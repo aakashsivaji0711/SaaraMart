@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Complete UPI payment | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="success-panel">
+  <span class="success-icon">↗</span><span class="eyebrow">ORDER #{{ order.id }} IS PLACED</span><h1>One last step,<br><em>then it’s on its way.</em></h1>
+  <p>Your order total is <b>₹{{ '%.2f'|format(order.total) }}</b>. Open your UPI app to pay, then send us the payment confirmation so we can verify it.</p>
+  <a class="button button-gold" href="{{ upi_uri }}">Open Google Pay / UPI ↗</a>
+  <a class="button button-outline" href="https://wa.me/{{ shop_whatsapp }}?text={{ ('Please verify UPI payment for order #' ~ order.id)|urlencode }}">Share payment proof on WhatsApp</a>
+  <p class="payment-disclaimer">Payment status: <b>Awaiting manual confirmation</b>. This website has not verified or marked your payment as successful.</p>
+  <a class="text-link" href="{{ url_for('track_order') }}">Track this order ↗</a>
+</section>
+{% endblock %}

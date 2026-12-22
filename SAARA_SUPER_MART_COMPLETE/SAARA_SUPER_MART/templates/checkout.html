@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Checkout | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="shop-intro compact-intro"><span class="eyebrow">ALMOST HOME</span><h1>Checkout<span class="heading-dot">.</span></h1><p>Share a few details and we’ll take it from here.</p></section>
+<div class="checkout-layout"><form class="checkout-form" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="form-section"><span class="step-number">01</span><div><h2>Delivery details</h2><p>Where should we bring your order?</p></div></div>
+  {% if customer.addresses %}<label>Use a saved address<select id="saved-address-select" name="saved_address_id"><option value="">Enter a new address</option>{% for saved in customer.addresses %}<option value="{{ saved.id }}" data-name="{{ saved.recipient_name }}" data-phone="{{ saved.phone }}" data-address="{{ saved.address }}">{{ saved.label }} · {{ saved.address[:45] }}</option>{% endfor %}</select></label>{% endif %}
+  <label>Full name<input name="name" autocomplete="name" required maxlength="120" value="{{ request.form.get('name', customer.name) }}" placeholder="Your name"></label>
+  <label>Phone number<input name="phone" type="tel" autocomplete="tel" required maxlength="30" value="{{ request.form.get('phone', customer.mobile_number or '') }}" placeholder="+91 98765 43210"></label>
+  <label>Delivery address<textarea name="address" autocomplete="street-address" required maxlength="2000" placeholder="House number, street, area and landmark"></textarea></label>
+  <div class="form-section payment-section"><span class="step-number">02</span><div><h2>Payment method</h2><p>Choose how you’d like to pay.</p></div></div>
+  <label class="payment-choice"><input type="radio" name="payment_method" value="COD" checked><span><b>Cash on Delivery</b><small>Pay when your order arrives</small></span><i>₹</i></label>
+  <label class="payment-choice"><input type="radio" name="payment_method" value="UPI"><span><b>Google Pay / UPI</b><small>Payment needs store confirmation</small></span><i>⌁</i></label>
+  <button class="button button-gold full-button" type="submit">Place my order <span>↗</span></button>
+  <p class="payment-disclaimer">UPI orders are not marked as paid until the store verifies the payment.</p>
+</form><aside class="order-summary checkout-summary"><span class="eyebrow">YOUR ORDER</span><h2>Order summary</h2>{% for x in items %}<div class="summary-product"><span>{{ x.product.name }} <small>× {{ x.qty }} · {{ x.variant.label }}</small></span><b>₹{{ '%.2f'|format(x.subtotal) }}</b></div>{% endfor %}<div class="summary-line"><span>Subtotal</span><b>₹{{ '%.2f'|format(total) }}</b></div><div class="summary-line"><span>Delivery</span><b>{% if fee == 0 %}FREE{% else %}₹{{ '%.2f'|format(fee) }}{% endif %}</b></div><div class="summary-total"><span>Total</span><b>₹{{ '%.2f'|format(grand_total) }}</b></div><small class="secure-note">A little care, packed into every order.</small></aside></div>
+{% endblock %}

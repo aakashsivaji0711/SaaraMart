@@ -1,0 +1,75 @@
+:root{--admin-green:#145a34;--admin-line:#e9e6df;--admin-ink:#262722;--admin-muted:#777971}
+body.admin-page{min-width:320px;background:#f8f7f4;color:var(--admin-ink);font-family:"DM Sans",Segoe UI,Arial,sans-serif}
+.admin-shell{min-height:100vh;display:grid;grid-template-columns:263px minmax(0,1fr)}
+.admin-sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--admin-line);z-index:5}
+.admin-brand{height:81px;padding:17px 17px 12px;display:grid;align-content:center;border-bottom:1px solid var(--admin-line)}
+.admin-brand strong{font:700 19px "Playfair Display",Georgia,serif;color:#151711}
+.admin-brand small{color:var(--admin-muted);font-size:10px}
+.admin-nav{display:grid;gap:3px;padding:14px 8px}
+.admin-nav a,.admin-sidebar-bottom>a,.admin-sidebar-bottom button{min-height:35px;display:flex;align-items:center;gap:11px;padding:0 12px;border:0;border-radius:8px;color:#55574f;background:none;text-align:left;font-size:12px}
+.admin-nav a span,.admin-sidebar-bottom span{width:17px;color:#70736c;font-size:15px;text-align:center}
+.admin-nav a:hover,.admin-sidebar-bottom>a:hover,.admin-sidebar-bottom button:hover{background:#f4f3ef}
+.admin-nav a.active{background:var(--admin-green);color:#fff}
+.admin-nav a.active span{color:#fff}
+.admin-sidebar-bottom{margin-top:auto;padding:12px 8px 17px;border-top:1px solid var(--admin-line)}
+.admin-sidebar-bottom form{margin:4px 0 0}
+.admin-sidebar-bottom button{width:100%;cursor:pointer}
+.admin-workspace{min-width:0}
+.admin-topbar{position:sticky;top:0;z-index:4;height:65px;padding:0 20px 0 26px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--admin-line)}
+.admin-crumb{font-size:12px}.admin-crumb span{padding:0 7px;color:#a6a69e}
+.admin-top-actions{display:flex;align-items:center;gap:9px}
+.admin-refresh,.admin-store-link,.admin-tool-button{height:34px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--admin-line);border-radius:8px;background:#fff;color:#31332c;font-size:11px;cursor:pointer}
+.admin-store-link{background:#f5f4f0;text-decoration:none}
+.admin-main{width:100%;max-width:none;min-height:calc(100vh - 65px);margin:0;padding:24px 25px 50px}
+.orders-panel{padding:20px;background:#fff;border:1px solid var(--admin-line);border-radius:13px}
+.orders-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.orders-panel-heading h1{margin:0;font:600 23px "Playfair Display",Georgia,serif}
+.orders-tools{display:flex;align-items:center;gap:8px}
+.orders-tools input,.orders-tools select{height:36px;margin:0;padding:0 11px;border:1px solid var(--admin-line);border-radius:8px;background:#fff;color:#3e4039;font-size:10px}
+.orders-tools input{width:164px}.orders-tools select{width:155px}
+.orders-tools .admin-tool-button{height:36px;white-space:nowrap}
+.export-button{text-decoration:none}
+.orders-table-scroll{width:100%;overflow-x:auto}
+.orders-table{width:100%;min-width:900px;border-collapse:collapse;text-align:left}
+.orders-table th{height:39px;border-bottom:1px solid var(--admin-line);color:#4d4f48;font-size:10px;font-weight:600}
+.orders-table td{height:58px;padding:8px 8px 8px 0;border-bottom:1px solid var(--admin-line);vertical-align:middle;font-size:11px}
+.orders-table tbody tr:last-child td{border-bottom:0}
+.orders-table td>b,.orders-table td>small{display:block}
+.orders-table td>small{max-width:320px;margin-top:2px;color:var(--admin-muted);font-size:10px}
+.orders-table .order-code{font-family:Consolas,"Courier New",monospace;font-size:11px}
+.orders-table .delivery-address{max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inline-status-form{display:flex;align-items:center;gap:5px}
+.status-select{width:145px;height:29px;padding:0 8px;border:1px solid var(--admin-line);border-radius:7px;background:#fff;color:#34362f;font-size:10px}
+.status-save{width:27px;height:27px;border:1px solid #d8e6d9;border-radius:7px;background:#f2f7f1;color:var(--admin-green);cursor:pointer}
+.status-save:hover{background:#e2efe2}
+.order-actions{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.order-actions a{color:var(--admin-green);font-size:10px;text-decoration:none}
+.order-actions a:hover{text-decoration:underline}
+.disabled-action{color:#a6a69e;font-size:10px}
+.orders-empty{min-height:145px;display:grid;align-content:center;justify-items:center;gap:6px;color:#4e5048}
+.orders-empty span{color:var(--admin-muted);font-size:11px}
+.orders-table-footer{padding-top:12px;border-top:1px solid var(--admin-line);color:var(--admin-muted);font-size:10px}
+.admin-page .flash{margin-bottom:13px}
+.admin-page .admin-heading{margin:0 0 18px}
+.admin-page .stats>div,.admin-page .admin-order,.admin-page .admin-form,.admin-page .admin-product,.admin-page .category-admin-row{background:#fff}
+.admin-page .admin-shortcuts{margin-top:14px}
+.admin-page .admin-section-title{font-family:"Playfair Display",Georgia,serif}
+.invoice-sheet{max-width:900px;margin:0 auto;padding:35px;background:#fff;border:1px solid var(--admin-line);border-radius:12px}
+.invoice-head,.invoice-meta,.invoice-customer,.invoice-line,.invoice-total{display:flex;justify-content:space-between;gap:20px}
+.invoice-head{align-items:center;padding-bottom:20px;border-bottom:1px solid var(--admin-line)}
+.invoice-head h1{margin:5px 0 0;font:600 28px "Playfair Display",Georgia,serif}
+.invoice-meta{padding:20px 0;border-bottom:1px solid var(--admin-line)}
+.invoice-meta div,.invoice-customer div{display:grid;gap:4px}
+.invoice-meta small,.invoice-customer small{color:var(--admin-muted);font-size:9px;letter-spacing:.08em}
+.invoice-meta b,.invoice-customer b{font-size:11px}
+.invoice-customer{padding:20px 0;border-bottom:1px solid var(--admin-line)}
+.invoice-customer span{max-width:360px;color:var(--admin-muted);font-size:10px}
+.invoice-sheet h2{margin:22px 0 8px;font:600 18px "Playfair Display",Georgia,serif}
+.invoice-line{padding:13px 0;border-bottom:1px solid var(--admin-line);font-size:11px}
+.invoice-line span{max-width:70%}
+.invoice-total{padding:17px 0;font-size:12px}
+.invoice-total b{font-size:17px}
+.invoice-thanks{margin:25px 0;color:var(--admin-muted);font-size:11px}
+@media(max-width:900px){.admin-shell{grid-template-columns:210px minmax(0,1fr)}.admin-main{padding:18px 15px 40px}.orders-panel{padding:15px}.orders-panel-heading{align-items:flex-start;flex-direction:column}.orders-tools{width:100%;flex-wrap:wrap}.orders-tools input{flex:1;min-width:160px}.orders-tools select{flex:1;min-width:130px}}
+@media(max-width:620px){.admin-shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}.admin-sidebar{position:sticky;top:0;height:auto;border-right:0;border-bottom:1px solid var(--admin-line)}.admin-brand{height:58px;padding:8px 14px}.admin-brand strong{font-size:16px}.admin-nav{display:flex;gap:5px;padding:6px 8px;overflow-x:auto}.admin-nav a{min-height:32px;flex:0 0 auto;padding:0 10px;font-size:10px}.admin-nav a span{display:none}.admin-sidebar-bottom{display:none}.admin-topbar{height:52px;padding:0 11px}.admin-crumb{font-size:10px}.admin-top-actions{gap:5px}.admin-refresh,.admin-store-link{height:30px;padding:0 8px;font-size:9px}.admin-main{min-height:calc(100vh - 110px);padding:12px 9px 28px}.orders-panel{padding:12px 9px}.orders-panel-heading h1{font-size:21px}.orders-tools input{width:100%;flex-basis:100%}.orders-tools select{flex:1}.orders-tools .admin-tool-button{flex:1}.export-button{min-width:103px}.invoice-sheet{padding:18px 12px}.invoice-meta,.invoice-customer{flex-wrap:wrap}.invoice-meta>div,.invoice-customer>div{flex:1 1 43%}}
+@media print{body.admin-page{background:#fff}.admin-sidebar,.admin-topbar,.no-print{display:none!important}.admin-shell{display:block}.admin-main{min-height:0;margin:0;padding:0}.invoice-sheet{max-width:none;padding:0;border:0}}

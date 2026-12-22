@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage categories | SAARA SUPER MART{% endblock %}
+{% block admin_section %}Categories{% endblock %}
+{% block content %}
+<div class="admin-heading"><div><span class="eyebrow">STORE AISLES</span><h1>Manage categories</h1></div><a class="text-link" href="{{ url_for('admin_dashboard') }}">← Dashboard</a></div>
+<form class="admin-form category-add-form" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>New category name<input name="name" required maxlength="80" placeholder="e.g. Organic pantry"></label><button class="button button-gold">Add category</button></form>
+<h2 class="admin-section-title">Current categories <span>{{ categories|length }} aisles</span></h2>
+<div class="admin-product-list">{% for category in categories %}<div class="category-admin-row"><b>{{ category.name }}</b><form method="post" action="{{ url_for('delete_category',category_id=category.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button danger">Remove</button></form></div>{% else %}<p class="muted">No categories yet.</p>{% endfor %}</div>
+{% endblock %}

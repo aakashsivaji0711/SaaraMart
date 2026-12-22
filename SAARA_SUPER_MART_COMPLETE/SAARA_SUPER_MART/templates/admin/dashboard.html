@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}
+{% block title %}Store dashboard | SAARA SUPER MART{% endblock %}
+{% block admin_section %}Dashboard{% endblock %}
+{% block content %}
+<div class="admin-heading"><div><span class="eyebrow">SAARA SUPER MART · PRIVATE</span><h1>Store dashboard</h1></div><form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-outline">Sign out</button></form></div>
+<div class="stats"><div><small>Products in store</small><h2>{{ products|length }}</h2></div><div><small>Customer orders</small><h2>{{ orders|length }}</h2></div><div><small>Total order value</small><h2>₹{{ '%.2f'|format(sales) }}</h2></div></div>
+<div class="admin-shortcuts"><a class="button button-gold" href="{{ url_for('admin_products') }}">Manage products ↗</a><a class="button button-outline" href="{{ url_for('admin_orders') }}">View customer orders ↗</a><a class="button button-outline" href="{{ url_for('admin_categories') }}">Manage categories ↗</a></div>
+<h2 class="admin-section-title">Latest orders</h2>{% for o in orders[:5] %}<section class="admin-order"><div><b>Order #{{ o.id }} · {{ o.customer_name }}</b><p>{{ o.phone }} · {{ o.created_at.strftime('%d %b %Y, %I:%M %p') }}</p></div><div><b>₹{{ '%.2f'|format(o.total) }}</b><small>{{ o.status }} · {{ o.payment_status }}</small></div></section>{% else %}<p class="muted">No customer orders yet.</p>{% endfor %}
+{% endblock %}

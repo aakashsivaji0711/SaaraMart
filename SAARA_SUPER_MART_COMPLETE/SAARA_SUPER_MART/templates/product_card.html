@@ -1,0 +1,34 @@
+{% set variant = p.default_variant %}
+<article class="product-card reveal">
+  <div class="product-image-wrap">
+    <a class="image-link" href="{{ url_for('product_detail',product_id=p.id) }}">
+      <img src="{{ p.image_url or 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85' }}" alt="{{ p.name }}" loading="lazy">
+    </a>
+    {% if variant and variant.discount_percent %}<span class="discount-tag">{{ variant.discount_percent }}% off</span>{% endif %}
+    <form class="wishlist-form" method="post" action="{{ url_for('toggle_wishlist',product_id=p.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="wishlist-button {% if p.id|string in wishlist %}is-saved{% endif %}" aria-label="{% if p.id|string in wishlist %}Remove {{ p.name }} from wishlist{% else %}Add {{ p.name }} to wishlist{% endif %}">♡</button>
+    </form>
+  </div>
+  <div class="product-copy">
+    <p class="product-category">{{ p.category }}</p>
+    <a href="{{ url_for('product_detail',product_id=p.id) }}"><h3>{{ p.name }}</h3></a>
+    <p class="stock-note">{% if variant and variant.stock > 0 %}<span class="stock-dot"></span> In stock{% else %}<span class="out-stock">Currently unavailable</span>{% endif %}</p>
+    {% if variant %}
+    <div class="price-row"><strong>₹{{ '%.2f'|format(variant.sale_price) }}</strong><span class="unit-label">/ {{ variant.label }}</span>{% if variant.discount_percent %}<del>₹{{ '%.2f'|format(variant.price) }}</del>{% endif %}</div>
+    {% else %}<div class="price-row"><strong>Unavailable</strong></div>{% endif %}
+    <div class="product-buttons">
+      <form method="post" action="{{ url_for('add_to_cart',product_id=p.id) }}" data-cart-add>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if variant %}<input type="hidden" name="variant_id" value="{{ variant.id }}">{% endif %}
+        <button type="submit" class="add-button" {% if not variant or variant.stock<=0 %}disabled{% endif %}>Add to basket</button>
+      </form>
+      <form method="post" action="{{ url_for('add_to_cart',product_id=p.id) }}" data-cart-add>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if variant %}<input type="hidden" name="variant_id" value="{{ variant.id }}">{% endif %}
+        <input type="hidden" name="next" value="checkout">
+        <button type="submit" class="buy-button" {% if not variant or variant.stock<=0 %}disabled{% endif %} aria-label="Buy {{ p.name }} now">↗</button>
+      </form>
+    </div>
+  </div>
+</article>

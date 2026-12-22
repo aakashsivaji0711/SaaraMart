@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}SAARA SUPER MART | Freshness, delivered{% endblock %}
+{% block content %}
+<section class="hero reveal">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-line"></span> GOOD FOOD, GOOD MOOD</span>
+    <h1>A little more<br><em>freshness</em> in every day.</h1>
+    <p>Farm-fresh produce and everyday favourites, handpicked for your home in Erode.</p>
+    <a class="button button-gold" href="{{ url_for('shop') }}">Shop fresh picks <span>↗</span></a>
+    <div class="hero-proof"><span class="proof-stars">★★★★★</span><span>Locally loved in Erode</span></div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://media.indiabizforsale.com/images/sell/10890/supermarket_shelves_095d99e9bb422115814713a2cefede5f.webp" alt="Fresh grocery produce on supermarket shelves">
+    <div class="hero-sticker"><span>FRESH</span><b>Every<br>single day</b></div>
+    <div class="hero-caption"><span>THE GOODNESS OF THE MARKET</span><span>01 — FRESH PRODUCE</span></div>
+  </div>
+</section>
+
+<section class="benefit-strip">
+  <div><span class="benefit-icon">✳</span><span><b>Picked with care</b><small>Quality you can taste</small></span></div>
+  <div><span class="benefit-icon">⌁</span><span><b>Easy local delivery</b><small>From our store to you</small></span></div>
+  <div><span class="benefit-icon">₹</span><span><b>Honest everyday value</b><small>Good things, fair prices</small></span></div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">FIND YOUR FAVOURITES</span><h2>Shop by category</h2></div><a class="text-link" href="{{ url_for('shop') }}">Explore everything ↗</a></div>
+  {% set category_icons = ["🥑","🌾","🥛","🍪","🥤","🫒","🧴","🧼","❄️","🍞"] %}
+  <div class="category-grid">{% for c in categories %}<a class="category-card" href="{{ url_for('shop',category=c) }}"><span>{{ category_icons[loop.index0 % 10] }}</span><b>{{ c }}</b><i>↗</i></a>{% endfor %}</div>
+</section>
+
+<section class="promo-banner reveal">
+  <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Fresh greens and seasonal produce" loading="lazy">
+  <div class="promo-shade"></div>
+  <div class="promo-copy"><span class="eyebrow">A FRESH START TO THE WEEK</span><h2>Make room for<br>something good.</h2><p>Discover the best of the season in every aisle.</p><a class="button button-light" href="{{ url_for('shop') }}">Shop the collection ↗</a></div>
+  <span class="promo-note">FRESH FINDS · ERODE</span>
+</section>
+
+<section class="offer-strip">
+  <div class="offer-emblem">₹</div><div><span class="eyebrow">TODAY’S LITTLE EXTRA</span><h2>Delivery is on us over ₹{{ free_delivery_minimum }}.</h2><p>For smaller baskets, local delivery is just ₹{{ delivery_charge }}. Good value, all the way home.</p></div><a class="text-link" href="{{ url_for('shop') }}">Shop today’s picks ↗</a>
+</section>
+{% if promotion_label and promotion_deadline %}
+<section class="promotion-countdown" data-offer-countdown data-deadline="{{ promotion_deadline }}">
+  <div><span class="eyebrow">LIMITED-TIME OFFER</span><h2>{{ promotion_label }}</h2><p class="countdown-message">Offer ends in</p></div>
+  <div class="countdown-clock" aria-label="Time remaining" aria-live="off"><span><b data-countdown-days>00</b><small>Days</small></span><i>:</i><span><b data-countdown-hours>00</b><small>Hours</small></span><i>:</i><span><b data-countdown-minutes>00</b><small>Minutes</small></span><i>:</i><span><b data-countdown-seconds>00</b><small>Seconds</small></span></div>
+</section>
+{% endif %}
+
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">THE NEIGHBOURHOOD FAVOURITES</span><h2>Picked for your pantry</h2></div><a class="text-link" href="{{ url_for('shop') }}">View all products ↗</a></div>
+  <div class="product-grid">{% for p in products %}{% include "product_card.html" %}{% else %}<div class="empty-state"><h3>Your next favourite is on its way.</h3><p>Our team is getting the shelves ready. Please check back soon.</p></div>{% endfor %}</div>
+</section>
+
+<section class="review-section">
+  <div class="review-mark">“</div><div class="review-content"><span class="eyebrow">KIND WORDS FROM OUR COMMUNITY</span><blockquote>Good quality, friendly service, and everything I need for the week in one stop.</blockquote><div class="review-byline"><span class="proof-stars">★★★★★</span><span>SAARA SUPER MART customer · Erode</span></div></div>
+  <div class="review-aside"><b>Good groceries.<br>Good neighbours.</b><a href="https://wa.me/{{ shop_whatsapp }}">Tell us what you think ↗</a></div>
+</section>
+
+<section class="brand-section"><div class="section-heading"><div><span class="eyebrow">A FEW FAMILIAR FAVOURITES</span><h2>Good names for good homes</h2></div></div><div class="brand-row"><span>AAVIN</span><span>Amul</span><span>Aashirvaad</span><span>BRITANNIA</span><span>TATA SAMPANN</span><span>Parle</span></div></section>
+
+<section class="store-cta"><div><span class="eyebrow">RIGHT HERE IN ERODE</span><h2>Your local store,<br>always a little closer.</h2><p>Drop by, give us a call, or let us help you put together your next order.</p><a href="https://maps.google.com/?q=35%2F1%2C+Dr.+Radha+Krishnan+Rd%2C+Teachers+Colony%2C+Erode%2C+Tamil+Nadu+638011" target="_blank" rel="noopener" class="button button-gold">Find our store ↗</a></div><div class="store-stamp"><span>SAARA</span><b>LOCAL<br>& LOVELY</b><small>ERODE · TAMIL NADU</small></div></section>
+{% endblock %}

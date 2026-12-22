@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My orders | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="shop-intro compact-intro"><span class="eyebrow">YOUR ORDER HISTORY</span><h1>My orders<span class="heading-dot">.</span></h1><p>Only orders placed from your account are shown here.</p></section>
+{% if orders %}
+<div class="customer-order-list">
+  {% for order in orders %}
+  <article class="customer-order-card">
+    <header><div><span class="eyebrow">{{ format_order_number(order) }}</span><small>{{ order.created_at.strftime('%d %B %Y, %I:%M %p') }}</small></div><span class="order-status-badge status-{{ order.status|lower|replace(' ','-') }}">{{ order.status }}</span></header>
+    <div class="customer-order-items">
+      {% for line in order.order_lines %}
+      <div class="customer-order-item"><img src="{{ line.product_image or 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=160&q=75' }}" alt="{{ line.product_name }}"><span><b>{{ line.product_name }}</b><small>{{ line.variant_label }} × {{ line.quantity }}</small></span><strong>₹{{ '%.2f'|format(line.line_total) }}</strong></div>
+      {% else %}<p>{{ order.items }}</p>{% endfor %}
+    </div>
+    <footer><span>{{ order.payment_method }} · {{ order.payment_status }}</span><b>Total ₹{{ '%.2f'|format(order.total) }}</b><a class="button button-outline" href="{{ url_for('customer_order_detail',order_id=order.id) }}">Track order ↗</a></footer>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<section class="empty-state"><span class="eyebrow">A FRESH START</span><h2>No orders yet.</h2><p>Your completed checkouts will appear here.</p><a class="button button-gold" href="{{ url_for('shop') }}">Browse groceries ↗</a></section>
+{% endif %}
+{% endblock %}

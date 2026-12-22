@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ order_number }} | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="customer-invoice">
+  <div class="invoice-heading"><div><span class="eyebrow">SAARA SUPER MART</span><h1>Order invoice</h1></div><button class="button button-outline no-print" type="button" onclick="window.print()">Print</button></div>
+  <div class="invoice-facts"><div><small>ORDER NUMBER</small><b>{{ order_number }}</b></div><div><small>ORDER DATE</small><b>{{ order.created_at.strftime('%d %B %Y, %I:%M %p') }}</b></div><div><small>ORDER STATUS</small><b>{{ order.status }}</b></div></div>
+  <div class="invoice-delivery"><div><small>DELIVER TO</small><b>{{ order.customer_name }}</b><span>{{ order.phone }}</span><span>{{ order.address }}</span></div><div><small>PAYMENT</small><b>{{ order.payment_method }}</b><span>{{ order.payment_status }}</span></div></div>
+  <h2>Items</h2>
+  {% for line in order.order_lines %}<div class="invoice-item"><span>{{ line.product_name }} · {{ line.variant_label }} × {{ line.quantity }}</span><b>₹{{ '%.2f'|format(line.line_total) }}</b></div>{% else %}<div class="invoice-item"><span>{{ order.items }}</span></div>{% endfor %}
+  <div class="invoice-item invoice-grand-total"><span>Order total (delivery included)</span><b>₹{{ '%.2f'|format(order.total) }}</b></div>
+  <p class="invoice-thanks">Thank you for shopping with SAARA SUPER MART.</p>
+  <a class="text-link no-print" href="{{ url_for('customer_order_detail',order_id=order.id) }}">← Back to order</a>
+</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Private access | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="success-panel admin-login"><span class="eyebrow">PRIVATE ACCESS</span><h1>Owner sign in</h1><p>This area is reserved for authorised SAARA SUPER MART staff.</p><form class="narrow" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="button button-gold full-button">Sign in securely</button></form></section>
+{% endblock %}

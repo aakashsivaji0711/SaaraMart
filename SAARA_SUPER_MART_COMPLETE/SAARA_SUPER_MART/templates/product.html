@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | SAARA SUPER MART{% endblock %}
+{% block content %}
+{% set variants = product.active_variants %}
+{% set selected_variant = product.default_variant %}
+<div class="breadcrumbs"><a href="{{ url_for('home') }}">Home</a><span>/</span><a href="{{ url_for('shop',category=product.category) }}">{{ product.category }}</a><span>/</span><b>{{ product.name }}</b></div>
+<section class="detail-panel">
+  <div class="detail-photo"><img src="{{ product.image_url or 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85' }}" alt="{{ product.name }}">{% if selected_variant and selected_variant.discount_percent %}<span class="discount-tag" id="variant-discount-badge">{{ selected_variant.discount_percent }}% off</span>{% else %}<span class="discount-tag" id="variant-discount-badge" hidden></span>{% endif %}</div>
+  <div class="detail-copy"><span class="eyebrow">{{ product.category }}</span><h1>{{ product.name }}</h1><p class="detail-description">{{ product.description or "A thoughtfully selected everyday favourite from SAARA SUPER MART." }}</p>
+    {% if selected_variant %}
+    <div class="detail-price"><strong id="variant-price">₹{{ '%.2f'|format(selected_variant.sale_price) }}</strong><span id="variant-unit">/ {{ selected_variant.label }}</span><del id="variant-regular" {% if not selected_variant.discount_percent %}hidden{% endif %}>{% if selected_variant.discount_percent %}₹{{ '%.2f'|format(selected_variant.price) }}{% endif %}</del><span id="variant-discount">{% if selected_variant.discount_percent %}Save {{ selected_variant.discount_percent }}%{% endif %}</span></div>
+    {% else %}<div class="detail-price"><strong>Currently unavailable</strong></div>{% endif %}
+    <p class="stock-note" id="variant-stock">{% if selected_variant and selected_variant.stock > 0 %}<span class="stock-dot"></span> {{ selected_variant.stock }} available{% else %}<span class="out-stock">Currently unavailable</span>{% endif %}</p>
+    <form class="detail-buy" method="post" action="{{ url_for('add_to_cart',product_id=product.id) }}" data-cart-add>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if selected_variant %}
+      <label for="variant-select">Size / quantity
+        <select id="variant-select" name="variant_id" aria-label="Choose product size">
+          {% for variant in variants %}
+          <option value="{{ variant.id }}" data-price="{{ '%.2f'|format(variant.sale_price) }}" data-regular="{{ '%.2f'|format(variant.price) }}" data-stock="{{ variant.stock }}" data-label="{{ variant.label }}" data-discount="{{ variant.discount_percent }}" {% if variant.id==selected_variant.id %}selected{% endif %} {% if variant.stock<=0 %}disabled{% endif %}>{{ variant.label }} — ₹{{ '%.2f'|format(variant.sale_price) }}{% if variant.stock<=0 %} (out of stock){% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label for="qty">Quantity<input id="qty" type="number" name="qty" value="1" min="1" max="{{ selected_variant.stock }}" required></label>
+      <button class="button button-gold" type="submit" {% if selected_variant.stock<=0 %}disabled{% endif %}>Add to basket</button>
+      <button class="button button-outline" type="submit" name="next" value="checkout" {% if selected_variant.stock<=0 %}disabled{% endif %}>Buy now</button>
+      {% else %}<button class="button button-gold" type="button" disabled>Currently unavailable</button>{% endif %}
+    </form>
+    <form method="post" action="{{ url_for('toggle_wishlist',product_id=product.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button button-outline" type="submit">{% if product.id|string in wishlist %}♥ Saved to wishlist{% else %}♡ Add to wishlist{% endif %}</button></form>
+    <div class="detail-promise"><span>✳</span><p><b>Picked with care</b><small>Need help with your order? <a href="https://wa.me/{{ shop_whatsapp }}">Chat with us</a></small></p></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Order placed | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="success-panel">
+  <span class="success-icon">✓</span><span class="eyebrow">THANK YOU FOR SHOPPING LOCAL</span><h1>Your order is<br><em>in good hands.</em></h1>
+  <p>Order <b>#{{ order.id }}</b> has been placed. We’ll be in touch on {{ order.phone }} with any delivery updates.</p>
+  <div class="success-recap"><span>Order total</span><b>₹{{ '%.2f'|format(order.total) }}</b><span>Payment</span><b>{% if order.payment_method == 'COD' %}Cash on Delivery · Due on arrival{% else %}{{ order.payment_method }} · {{ order.payment_status }}{% endif %}</b></div>
+  <a class="button button-gold" href="{{ url_for('track_order') }}">Track your order ↗</a>
+  <a class="button button-outline" href="https://wa.me/{{ shop_whatsapp }}?text={{ ('Hello SAARA SUPER MART, please confirm my order ' ~ format_order_number(order))|urlencode }}" target="_blank" rel="noopener">Send order details on WhatsApp</a>
+</section>
+{% endblock %}

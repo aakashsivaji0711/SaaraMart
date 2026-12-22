@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create account | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="shop-intro compact-intro auth-intro"><span class="eyebrow">JOIN YOUR LOCAL STORE</span><h1>Create an account<span class="heading-dot">.</span></h1><p>Your mobile number is used to identify your customer account. Email is optional.</p></section>
+<form class="account-form auth-form-narrow" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Full name<input name="name" required maxlength="120" autocomplete="name" value="{{ request.form.get('name','') }}"></label>
+  <label>Mobile number<input name="phone" type="tel" required maxlength="20" autocomplete="tel" value="{{ request.form.get('phone','') }}" placeholder="+91 98765 43210"></label>
+  <label>Email address <small>(optional)</small><input name="email" type="email" maxlength="255" autocomplete="email" value="{{ request.form.get('email','') }}"></label>
+  <label>Password <small>(10–256 characters)</small><input name="password" type="password" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+  <label>Confirm password<input name="confirm_password" type="password" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+  <button class="button button-gold full-button" type="submit">Create account</button>
+  <p class="form-footnote">Already have an account? <a href="{{ url_for('sign_in') }}">Sign in</a></p>
+</form>
+{% endblock %}

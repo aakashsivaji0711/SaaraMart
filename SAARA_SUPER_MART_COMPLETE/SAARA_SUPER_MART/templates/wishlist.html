@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Saved items | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="shop-intro compact-intro"><span class="eyebrow">YOUR LITTLE SHORTLIST</span><h1>Saved for later<span class="heading-dot">.</span></h1><p>Keep the things you love close by for your next shop.</p></section>
+{% if products %}<div class="product-grid">{% for p in products %}{% include "product_card.html" %}{% endfor %}</div>{% else %}<section class="empty-state cart-empty"><span class="empty-icon">♡</span><h2>Your saved list is ready when you are.</h2><p>Tap the heart on anything you’d like to keep for later.</p><a class="button button-gold" href="{{ url_for('shop') }}">Browse groceries ↗</a></section>{% endif %}
+{% endblock %}

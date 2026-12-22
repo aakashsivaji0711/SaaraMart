@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage products | SAARA SUPER MART{% endblock %}
+{% block admin_section %}Products{% endblock %}
+{% block content %}
+<div class="admin-heading"><div><span class="eyebrow">CATALOGUE</span><h1>Manage products</h1></div><a class="text-link" href="{{ url_for('admin_categories') }}">Manage categories ↗</a></div>
+<form class="admin-form" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <h2>Add a product</h2><div class="admin-form-grid">
+    <label>Product name<input name="name" required maxlength="120"></label>
+    <label>Category<select name="category" required>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <label>First variant label<input name="variant_label" placeholder="1 kg, 500 ml, 1 packet"></label>
+    <label>Amount<input type="number" name="variant_amount" min="0.001" step="0.001" required></label>
+    <label>Unit<select name="variant_unit" required>{% for unit in ["kg","g","L","ml","pcs","packet","box","dozen"] %}<option value="{{ unit }}">{{ unit }}</option>{% endfor %}</select></label>
+    <label>Price (₹)<input type="number" name="variant_price" min="0.01" step="0.01" required></label>
+    <label>Stock for this variant<input type="number" name="variant_stock" min="0" step="1" required></label>
+    <label>Discount (%)<input type="number" name="variant_discount_percent" min="0" max="90" value="0" step="1" required></label>
+    <label>Product image<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP · up to 5 MB</small></label>
+    <label class="wide-field">Or paste an image URL<input name="image_url" type="url" placeholder="https://…"></label>
+    <label class="wide-field">Description<textarea name="description" rows="3"></textarea></label>
+    <label class="check-label"><input type="checkbox" name="featured"> Feature on homepage</label>
+  </div><button class="button button-gold">Add product</button>
+</form>
+<h2 class="admin-section-title">Current catalogue <span>{{ products|length }} products</span></h2>
+<div class="admin-product-list">
+{% for p in products %}
+<details class="admin-product">
+  <summary><img src="{{ p.image_url or 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=160&q=70' }}" alt=""><span><b>{{ p.name }}</b><small>{{ p.category }} · {{ p.active_variants|length }} selling option{% if p.active_variants|length != 1 %}s{% endif %}</small></span><i>Edit</i></summary>
+  <form class="admin-form edit-product-form" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="product_id" value="{{ p.id }}"><div class="admin-form-grid">
+    <label>Product name<input name="name" value="{{ p.name }}" required maxlength="120"></label>
+    <label>Category<select name="category">{% for c in categories %}<option {% if c==p.category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+    <label>Replace image<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+    <label class="wide-field">Image URL<input name="image_url" type="url" value="{{ p.image_url if p.image_url and not p.image_url.startswith('/static/uploads/') else '' }}"></label>
+    <label class="wide-field">Description<textarea name="description" rows="3">{{ p.description }}</textarea></label>
+    <label class="check-label"><input type="checkbox" name="featured" {% if p.featured %}checked{% endif %}> Feature on homepage</label>
+  </div><div class="admin-form-actions"><button class="button button-gold">Save product details</button></div></form>
+  <h3 class="variant-admin-title">Selling options and stock</h3>
+  {% for v in p.variants %}
+  <form class="admin-form variant-admin-form" method="post" action="{{ url_for('update_product_variant',product_id=p.id,variant_id=v.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="admin-form-grid variant-fields">
+      <label>Variant label<input name="label" value="{{ v.label }}" maxlength="50" required></label>
+      <label>Amount<input type="number" name="amount" value="{{ v.amount }}" min="0.001" step="0.001" required></label>
+      <label>Unit<select name="unit">{% for unit in ["kg","g","L","ml","pcs","packet","box","dozen"] %}<option value="{{ unit }}" {% if v.unit==unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}</select></label>
+      <label>Price (₹)<input type="number" name="price" value="{{ '%.2f'|format(v.price) }}" min="0.01" step="0.01" required></label>
+      <label>Stock<input type="number" name="stock" value="{{ v.stock }}" min="0" step="1" required></label>
+      <label>Discount (%)<input type="number" name="discount_percent" value="{{ v.discount_percent }}" min="0" max="90" step="1" required></label>
+      <label class="check-label"><input type="checkbox" name="enabled" {% if v.enabled %}checked{% endif %}> Enabled</label>
+    </div><button class="button button-gold">Save variant</button>
+  </form>
+  <form class="variant-delete-form" method="post" action="{{ url_for('delete_product_variant',product_id=p.id,variant_id=v.id) }}" onsubmit="return confirm('Remove this product size?')"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button danger" type="submit">Delete {{ v.label }}</button></form>
+  {% else %}<p class="muted">No variants. Add a selling option below.</p>{% endfor %}
+  <form class="admin-form variant-admin-form" method="post" action="{{ url_for('add_product_variant',product_id=p.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><h3>Add a selling option</h3>
+    <div class="admin-form-grid variant-fields">
+      <label>Variant label<input name="label" placeholder="5 kg, 500 ml, 1 box" maxlength="50"></label>
+      <label>Amount<input type="number" name="amount" min="0.001" step="0.001" required></label>
+      <label>Unit<select name="unit" required>{% for unit in ["kg","g","L","ml","pcs","packet","box","dozen"] %}<option value="{{ unit }}">{{ unit }}</option>{% endfor %}</select></label>
+      <label>Price (₹)<input type="number" name="price" min="0.01" step="0.01" required></label>
+      <label>Stock<input type="number" name="stock" min="0" step="1" required></label>
+      <label>Discount (%)<input type="number" name="discount_percent" min="0" max="90" value="0" required></label>
+    </div><button class="button button-outline" type="submit">Add variant</button>
+  </form>
+  <form method="post" action="{{ url_for('delete_product',product_id=p.id) }}" onsubmit="return confirm('Delete this product and its variants?')"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button danger" type="submit">Delete product</button></form>
+</details>
+{% else %}<p class="muted">No products in the catalogue yet.</p>{% endfor %}
+</div>
+{% endblock %}

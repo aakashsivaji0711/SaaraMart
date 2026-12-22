@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My account | SAARA SUPER MART{% endblock %}
+{% block content %}
+<section class="shop-intro compact-intro"><span class="eyebrow">YOUR PRIVATE ACCOUNT</span><h1>Hello, {{ customer.name.split(' ')[0] }}<span class="heading-dot">.</span></h1><p>Manage your personal details, delivery addresses and password.</p></section>
+<div class="account-toolbar"><a class="button button-gold" href="{{ url_for('customer_orders') }}">My orders ↗</a><a class="button button-outline" href="{{ url_for('shop') }}">Continue shopping</a><form method="post" action="{{ url_for('customer_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-link">Sign out</button></form></div>
+<div class="account-columns">
+  <section class="account-card">
+    <span class="eyebrow">PROFILE</span><h2>Personal details</h2>
+    <form class="account-form" method="post" action="{{ url_for('update_customer_profile') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Full name<input name="name" required maxlength="120" autocomplete="name" value="{{ customer.name }}"></label>
+      <label>Mobile number<input name="phone" type="tel" required maxlength="20" autocomplete="tel" value="{{ customer.mobile_number or '' }}"></label>
+      <label>Email address <small>(optional)</small><input name="email" type="email" maxlength="255" autocomplete="email" value="{{ customer.email or '' }}"></label>
+      <button class="button button-gold" type="submit">Save profile</button>
+    </form>
+  </section>
+  <section class="account-card">
+    <span class="eyebrow">SECURITY</span><h2>Change password</h2>
+    <form class="account-form" method="post" action="{{ url_for('update_customer_password') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if customer.password_hash %}<label>Current password<input name="current_password" type="password" required autocomplete="current-password"></label>{% else %}<p class="form-footnote">Set a password to also sign in with your mobile number or email.</p>{% endif %}
+      <label>New password <small>(10–256 characters)</small><input name="password" type="password" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+      <label>Confirm new password<input name="confirm_password" type="password" required minlength="10" maxlength="256" autocomplete="new-password"></label>
+      <button class="button button-gold" type="submit">Change password</button>
+    </form>
+  </section>
+</div>
+<section class="account-card address-card">
+  <div class="section-heading"><div><span class="eyebrow">DELIVERY</span><h2>Saved addresses</h2></div><span class="saved-count">{{ customer.addresses|length }} / 10 saved</span></div>
+  <div class="saved-address-grid">
+    {% for address in customer.addresses %}
+    <article class="saved-address"><div><b>{{ address.label }}</b><strong>{{ address.recipient_name }}</strong><small>{{ address.phone }}</small><p>{{ address.address }}</p></div>
+      <form method="post" action="{{ url_for('delete_customer_address',address_id=address.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-link" type="submit">Remove</button></form>
+    </article>
+    {% else %}<p class="muted">No saved addresses yet. Addresses are saved after checkout or can be added here.</p>{% endfor %}
+  </div>
+  <form class="account-form address-form" method="post" action="{{ url_for('add_customer_address') }}">
+    <h3>Add a delivery address</h3><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="address-fields"><label>Label<input name="label" maxlength="50" value="Home" placeholder="Home, Work"></label><label>Recipient name<input name="recipient_name" required maxlength="120" value="{{ customer.name }}"></label><label>Phone<input name="phone" type="tel" required maxlength="20" value="{{ customer.mobile_number or '' }}"></label></div>
+    <label>Full address<textarea name="address" required maxlength="2000" rows="3" placeholder="House number, street, area and landmark"></textarea></label>
+    <button class="button button-gold" type="submit">Save address</button>
+  </form>
+</section>
+{% endblock %}
